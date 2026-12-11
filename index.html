@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>godver.no</title>
+  <meta name="description" content="godver.no – kommer snart.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='28' fill='%23f5b301'/></svg>">
+  <style>
+    :root {
+      --bg-top: #bfe3ff;
+      --bg-bottom: #f4f9ff;
+      --ink: #0f2a44;
+      --muted: #4a6580;
+      --sun: #f5b301;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-top: #0b1a2b;
+        --bg-bottom: #13283f;
+        --ink: #eaf3ff;
+        --muted: #9fb5cc;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 100vh;
+    }
+    main {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    .sun {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--sun);
+      margin: 0 auto 2rem;
+      box-shadow: 0 0 0 14px rgb(245 179 1 / 0.18), 0 0 0 30px rgb(245 179 1 / 0.08);
+      animation: glow 6s ease-in-out infinite;
+    }
+    @keyframes glow {
+      50% { box-shadow: 0 0 0 18px rgb(245 179 1 / 0.22), 0 0 0 38px rgb(245 179 1 / 0.06); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sun { animation: none; } }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    p {
+      margin-top: 1rem;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      max-width: 34ch;
+      margin-inline: auto;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="sun" aria-hidden="true"></div>
+      <h1>godver.no</h1>
+      <p>Noe godt er på vei. Kom tilbake snart.</p>
+    </div>
+  </main>
+  <footer>© <span id="year">2026</span> godver.no</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
